@@ -1,0 +1,35 @@
+-- Code your design here
+library IEEE;
+use IEEE.std_logic_1164.all;
+ENTITY myxnor IS
+	PORT (a,b: IN bit; y: OUT bit);
+END myxnor;
+
+
+ARCHITECTURE behaviour_myxnor OF myxnor IS
+BEGIN
+    	Y<= (NOT a AND NOT b) OR (a AND b);
+        
+END behaviour;
+
+
+ENTITY even_parity_gen IS
+	PORT (a,b,c,d: IN bit; y: OUT bit);
+END even_parity_gen;
+
+
+ARCHITECTURE behaviourgen OF even_parity_gen IS
+BEGIN
+    	combines xnor
+        
+END behaviourgen;
+
+ENTITY even_parity_check IS
+	PORT (a,b,c,d: IN bit; y: OUT bit);
+END even_parity_check;
+
+ARCHITECTURE behaviourcheck OF even_parity_check IS
+BEGIN
+    	combines xnor
+        
+END behaviourcheck;

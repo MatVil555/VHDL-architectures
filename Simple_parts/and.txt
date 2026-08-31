@@ -1,0 +1,28 @@
+use IEEE.std_logic_1164.all;
+ENTITY and_port IS
+	PORT (a,b: IN bit_vector(3 DOWNTO 0);
+    y: OUT bit_vector(3 DOWNTO 0)
+    		)
+END mymux
+
+
+ARCHITECTURE behaviour OF and_port IS
+BEGIN
+	mux: PROCESS (a,b)
+    BEGIN
+    	IF a='0' AND b ='0' THEN y<=0
+        ELSE IF a='1' AND b ='0' THEN y<=0
+        ELSE IF a='0' AND b ='1' THEN y<=0
+        ELSE y<=1
+        
+	END PROCESS mux;
+END behaviour
+
+
+ARCHITECTURE dataflow OF and_port IS
+BEGIN
+	mux: PROCESS (a,b)
+    BEGIN
+    	y<= a AND b 
+	END PROCESS mux;
+END dataflow

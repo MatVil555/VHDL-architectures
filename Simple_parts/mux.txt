@@ -1,0 +1,27 @@
+library IEEE;
+use IEEE.std_logic_1164.all;
+ENTITY mymux IS
+	PORT (a,b: IN bit_vector(3 DOWNTO 0);
+    sle: IN bit;
+    y: OUT bit_vector(3 DOWNTO 0)
+    		)
+END mymux
+
+
+ARCHITECTURE behaviour OF mymux IS
+BEGIN
+	mux: PROCESS (a,b,sel)
+    BEGIN
+    	IF sel='0' THEN y<=a;
+        ELSE y<=b;
+        END IF
+	END PROCESS mux;
+END behaviour
+
+ARCHITECTURE dataflow OF mymux IS
+BEGIN
+	mux: PROCESS (a,b,sel)
+    BEGIN
+    	y <= (a AND NOT sel) OR (b AND sel) 
+	END PROCESS mux;
+END dataflow
